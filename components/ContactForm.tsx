@@ -15,10 +15,18 @@ const fields: {
   name: keyof ContactInput;
   label: string;
   type?: string;
+  inputMode?: "tel";
   autoComplete: string;
 }[] = [
   { name: "name", label: "Name", autoComplete: "name" },
   { name: "email", label: "Email", type: "email", autoComplete: "email" },
+  {
+    name: "phone",
+    label: "Phone number",
+    type: "tel",
+    inputMode: "tel",
+    autoComplete: "tel",
+  },
   { name: "message", label: "Message", autoComplete: "off" },
 ];
 
@@ -29,6 +37,7 @@ export default function ContactForm() {
   const [values, setValues] = useState<ContactInput>({
     name: "",
     email: "",
+    phone: "",
     message: "",
   });
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -158,7 +167,8 @@ export default function ContactForm() {
                 <input
                   {...common}
                   type={field.type ?? "text"}
-                  maxLength={field.name === "name" ? limits.name : limits.email}
+                  inputMode={field.inputMode}
+                  maxLength={limits[field.name]}
                 />
               )}
               {error && (

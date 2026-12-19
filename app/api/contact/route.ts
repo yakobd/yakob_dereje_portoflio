@@ -29,6 +29,7 @@ export async function POST(request: Request) {
   const input = {
     name: typeof data.name === "string" ? data.name : "",
     email: typeof data.email === "string" ? data.email : "",
+    phone: typeof data.phone === "string" ? data.phone : "",
     message: typeof data.message === "string" ? data.message : "",
   };
 
@@ -56,6 +57,7 @@ export async function POST(request: Request) {
 
   const name = input.name.trim();
   const email = input.email.trim();
+  const phone = input.phone.trim();
   const message = input.message.trim();
 
   const resend = new Resend(apiKey);
@@ -64,8 +66,8 @@ export async function POST(request: Request) {
     to: contact.email,
     replyTo: email,
     subject: `New portfolio inquiry from ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    html: `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+    text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`,
+    html: `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Phone:</strong> ${escapeHtml(phone)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
   });
 
   if (error) {
