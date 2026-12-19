@@ -1,5 +1,5 @@
-// TODO: replace with the real domain once it's chosen.
-export const siteUrl = "https://yakobdereje.hiruytech.com";
+// Canonical address, used for metadata, Open Graph URLs, the sitemap and robots.txt.
+export const siteUrl = "https://yakobdereje.vercel.app";
 
 export const siteName = "Yakob Dereje";
 export const siteTitle =
