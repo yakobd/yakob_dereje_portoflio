@@ -7,12 +7,13 @@ import {
   type ContactErrors,
   type ContactInput,
 } from "@/lib/contact";
+import { countryCodes, defaultCountry } from "@/lib/data/country-codes";
 import Button from "./ui/Button";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 const fields: {
-  name: keyof ContactInput;
+  name: Exclude<keyof ContactInput, "country">;
   label: string;
   type?: string;
   inputMode?: "tel";
@@ -30,13 +31,15 @@ const fields: {
   { name: "message", label: "Message", autoComplete: "off" },
 ];
 
-const inputClasses =
-  "mt-2 block w-full rounded-xl border bg-surface px-4 py-3 text-base text-foreground placeholder:text-subtle transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent";
+const baseInputClasses =
+  "block w-full rounded-xl border bg-surface px-4 py-3 text-base text-foreground placeholder:text-subtle transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent";
+const inputClasses = `mt-2 ${baseInputClasses}`;
 
 export default function ContactForm() {
   const [values, setValues] = useState<ContactInput>({
     name: "",
     email: "",
+    country: defaultCountry,
     phone: "",
     message: "",
   });
@@ -163,11 +166,43 @@ export default function ContactForm() {
                   maxLength={limits.messageMax}
                   className={`${common.className} resize-y`}
                 />
+              ) : field.name === "phone" ? (
+                <div className="mt-2 grid gap-3 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]">
+                  <select
+                    id="contact-country"
+                    name="country"
+                    aria-label="Country code"
+                    autoComplete="tel-country-code"
+                    value={values.country}
+                    aria-invalid={common["aria-invalid"]}
+                    aria-describedby={common["aria-describedby"]}
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      setValues((current) => ({ ...current, country: value }));
+                      if (error)
+                        setErrors((current) => ({ ...current, phone: undefined }));
+                    }}
+                    className={`${baseInputClasses} ${error ? "border-red-700 dark:border-red-400" : "border-subtle"}`}
+                  >
+                    {countryCodes.map((country) => (
+                      <option key={country.iso} value={country.iso}>
+                        {country.name} ({country.dial})
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    {...common}
+                    type={field.type}
+                    inputMode={field.inputMode}
+                    autoComplete="tel-national"
+                    maxLength={limits.phone}
+                    className={common.className.replace(inputClasses, baseInputClasses)}
+                  />
+                </div>
               ) : (
                 <input
                   {...common}
                   type={field.type ?? "text"}
-                  inputMode={field.inputMode}
                   maxLength={limits[field.name]}
                 />
               )}

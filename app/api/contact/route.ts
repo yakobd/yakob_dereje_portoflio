@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { validateContact } from "@/lib/contact";
+import { formatPhone, validateContact } from "@/lib/contact";
 import { contact } from "@/lib/data/home";
 
 // Resend's shared test sender works without domain verification, but only
@@ -29,6 +29,7 @@ export async function POST(request: Request) {
   const input = {
     name: typeof data.name === "string" ? data.name : "",
     email: typeof data.email === "string" ? data.email : "",
+    country: typeof data.country === "string" ? data.country : "",
     phone: typeof data.phone === "string" ? data.phone : "",
     message: typeof data.message === "string" ? data.message : "",
   };
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
 
   const name = input.name.trim();
   const email = input.email.trim();
-  const phone = input.phone.trim();
+  const phone = formatPhone(input.country, input.phone);
   const message = input.message.trim();
 
   const resend = new Resend(apiKey);
