@@ -122,7 +122,7 @@ export const contact = {
     {
       label: "LinkedIn",
       description: "LinkedIn profile",
-      href: "https://www.linkedin.com/in/yakob-dereje-61y00",
+      href: "https://www.linkedin.com/in/yakob-dereje-negash",
       icon: "linkedin",
     },
     {
